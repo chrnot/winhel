@@ -2,7 +2,8 @@
 import { GoogleGenAI } from "@google/genai";
 
 export const getGeminiResponse = async (userPrompt: string) => {
-  // Always use process.env.API_KEY directly when initializing the GoogleGenAI client
+  // Initierar GoogleGenAI med objekt-syntax för apiKey enligt krav.
+  // Notera: process.env.API_KEY injiceras automatiskt i miljön.
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   const model = "gemini-3-flash-preview";
 
@@ -15,7 +16,6 @@ export const getGeminiResponse = async (userPrompt: string) => {
   `;
 
   try {
-    // Use ai.models.generateContent to query GenAI with the model name and prompt
     const response = await ai.models.generateContent({
       model: model,
       contents: userPrompt,
@@ -25,10 +25,10 @@ export const getGeminiResponse = async (userPrompt: string) => {
       },
     });
 
-    // Access the .text property directly (not a method) to extract the generated response
+    // Hämtar genererad text direkt från .text-egenskapen (inte en metod).
     return response.text || "Tyvärr kunde jag inte generera ett svar just nu.";
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "Ett fel uppstod vid kommunikation med AI:n. Kontrollera din internetanslutning.";
+    return "Ett fel uppstod vid kommunikation med AI:n. Kontrollera din internetanslutning eller API-nyckel i Netlify-inställningarna.";
   }
 };
